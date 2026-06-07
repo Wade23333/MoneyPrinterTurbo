@@ -74,7 +74,4 @@ echo "***** WebUI address: http://$MPT_WEBUI_HOST:$MPT_WEBUI_PORT *****"
   --server.address="$MPT_WEBUI_HOST" \
   --server.port="$MPT_WEBUI_PORT" \
   --browser.serverAddress="$MPT_WEBUI_HOST" \
-  --browser.gatherUsageStats=False \
-  --server.enableCORS=True \
-  --server.enableXsrfProtection=False \
-  --server.corsAllowedOrigins="*"
+  --browser.gatherUsageStats=False
