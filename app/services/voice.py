@@ -495,6 +495,13 @@ def create_edge_tts_communicate(
     if "boundary" in communicate_signature.parameters:
         communicate_kwargs["boundary"] = "WordBoundary"
 
+    # 使用系统代理（如果设置了环境变量）
+    proxy_url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or ""
+    if proxy_url:
+        communicate_kwargs["proxy"] = proxy_url
+        communicate_kwargs["connect_timeout"] = 30
+        communicate_kwargs["receive_timeout"] = 120
+
     return edge_tts.Communicate(text, voice_name, **communicate_kwargs)
 
 
